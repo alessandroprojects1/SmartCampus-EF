@@ -64,5 +64,4 @@ EI_SmartCampus/
 2. Ejecutar `smartcampus.Main`.
 3. Usar el menú por consola. La opción 17 guarda los datos en `smartcampus.dat` y la opción 0 sale del sistema.
 
-## Capturas y evidencias
-<!-- Capturas de la ejecución de cada módulo -->
+
