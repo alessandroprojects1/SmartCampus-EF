@@ -59,7 +59,71 @@ Se eligió **lista simple** porque el registro solo se recorre hacia adelante; n
 <!-- Responsable: ... -->
 
 ### Actividad 5. Recursividad y ordenamiento recursivo
-<!-- Responsable: ... -->
+
+**Archivos:** `Main.java` (búsqueda recursiva), `Ordenamiento.java` (Merge Sort)
+
+### a. Búsqueda recursiva de estudiantes
+
+```java
+public static int buscarRecursivo(ArrayList<Estudiante> estudiantes,
+                                  String codigo, int indice) {
+    if (indice >= estudiantes.size()) {
+        return -1;                            // caso base 1: no existe
+    }
+    if (estudiantes.get(indice).getCodigo().equalsIgnoreCase(codigo)) {
+        return indice;                        // caso base 2: encontrado
+    }
+    return buscarRecursivo(estudiantes, codigo, indice + 1); // llamada recursiva
+}
+```
+
+- **Caso base 1:** el índice supera el tamaño de la lista → retorna `-1`.
+- **Caso base 2:** el código coincide → retorna la posición.
+- **Llamada recursiva:** busca en el siguiente índice; como el índice siempre
+  aumenta, siempre se llega a un caso base.
+
+### b. Merge Sort para ordenar estudiantes por nombre
+
+```java
+public static void mergeSort(ArrayList<Estudiante> lista, int left, int right) {
+    if (left < right) {                       // caso base: un solo elemento
+        int mid = (left + right) / 2;
+        mergeSort(lista, left, mid);          // llamada recursiva: mitad izquierda
+        mergeSort(lista, mid + 1, right);     // llamada recursiva: mitad derecha
+        merge(lista, left, mid, right);       // combinar mitades ordenadas
+    }
+}
+```
+
+**Árbol de recursión** con `[Zoe, Ana, Mario]`:
+
+```text
+        [Zoe, Ana, Mario]
+          /           \
+    [Zoe, Ana]      [Mario]   ← caso base
+      /     \
+   [Zoe]   [Ana]              ← casos base
+      \     /
+    [Ana, Zoe]
+          \           /
+        [Ana, Mario, Zoe]
+```
+
+**Salida en consola (opción 9, resumida):**
+
+```text
+Estudiantes ordenados:
+Nombre: Ana Lopez | Codigo: A1
+Nombre: Mario Diaz | Codigo: A3
+Nombre: Zoe Ramos | Codigo: A2
+```
+
+### c. ¿Por qué el enfoque recursivo?
+
+- **O(n log n)** en el mejor, promedio y peor caso, frente a O(n²) de los
+  ordenamientos simples.
+- **Estable:** dos estudiantes con el mismo nombre conservan su orden original.
+- **Divide y vencerás:** reduce el problema a listas de un elemento y solo combina.
 
 ### Actividad 6. Grafos y búsqueda
 **Archivo:** `GrafoCampus.java`
