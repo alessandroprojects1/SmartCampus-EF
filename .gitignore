@@ -1,0 +1,5 @@
+target/
+smartcampus.dat
+.idea/
+*.iml
+nbproject/private/
