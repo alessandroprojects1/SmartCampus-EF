@@ -86,7 +86,58 @@ abiertos.add(new double[] {nuevoG + heuristica(a.destino, meta), a.destino});
 
 **Salida en consola
 ### Actividad 7. Árbol de decisión (IA básica)
-<!-- Responsable: ... -->
+**Archivos:** `NodoDecision.java`, `ArbolDecision.java`
+### a. ¿Qué decide el árbol?
+Al registrar una solicitud, el sistema hace preguntas de sí/no y recorre el árbol
+desde la raíz hasta una **hoja**, que contiene la decisión: **a qué área se deriva
+y con qué prioridad**. Esa decisión alimenta la matriz de carga, la cola de
+atención y la ruta del grafo.
+```text
+¿Es sobre pagos, deudas o boletas?
+SI: ¿Tiene una deuda que bloquea su matrícula?
+SI: => Caja [Urgente]
+NO: => Caja [Normal]
+NO: ¿Es sobre matrícula, notas o certificados?
+SI: ¿El trámite vence en las próximas 48 horas?
+SI: => Secretaría Académica [Urgente]
+NO: => Secretaría Académica [Normal]
+NO: ¿Es un problema con equipos, aula virtual o accesos?
+SI: ¿Le impide rendir una evaluación?
+SI: => Laboratorio de Cómputo [Urgente]
+NO: => Laboratorio de Cómputo [Normal]
+NO: ¿Es sobre salud, becas o apoyo personal?
+SI: ¿Es una situación de salud?
+SI: => Bienestar Estudiantil [Urgente]
+NO: => Bienestar Estudiantil [Normal]
+NO: => Coordinación Académica [Normal]
+```
+### b. Implementación
+Cada nodo interno guarda una pregunta y dos ramas (`si`, `no`); cada hoja guarda
+el área y la prioridad. La clasificación recorre el árbol hasta una hoja:
+```java
+public NodoDecision clasificar(Scanner entrada) {
+NodoDecision actual = raiz;
+while (!actual.esHoja()) {
+System.out.print(actual.pregunta + " (s/n): ");
+String r = entrada.nextLine().trim().toLowerCase();
+actual = r.equals("s") ? actual.si : actual.no;
+}
+return actual;
+}
+```
+**Salida en consola (opción 2):**
+```text
+Es sobre pagos, deudas o boletas? (s/n): s
+Tiene una deuda que bloquea su matricula? (s/n): s
+Derivada a: Caja | Prioridad: Urgente
+```
+### c. Relación con la IA básica
+El árbol de decisión es una técnica de **IA basada en reglas** (sistema experto):
+representa el conocimiento del personal de atención como preguntas encadenadas y
+toma la decisión automáticamente, igual que lo haría una persona con experiencia.
+Reemplaza la elección manual de prioridad, reduce errores de derivación y hace que
+la decisión sea **explicable**,porque se puede ver  qué respuestas llevaron a ella.
+Recorrerlo cuesta O(altura) = máximo 5 preguntas.
 
 ## Instrucciones de ejecución
 1. Abrir la carpeta `EI_SmartCampus` en IntelliJ IDEA o NetBeans (proyecto Maven, Java 17).
