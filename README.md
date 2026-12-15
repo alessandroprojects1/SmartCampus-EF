@@ -8,11 +8,11 @@
 
 | Integrante | Rol | Aporte principal |
 |---|---|---|
+| Martha Sofia Lozano Paredes | Analista del problema y estructuras estáticas | Planteamiento del problema y modelado inicial (Actividad 1), vector de áreas de atención y matriz de carga de solicitudes por área y día (Actividad 2). |
 | Yanhira Lizeth Gutiérrez Pérez | Desarrolladora del sistema base y estructuras dinámicas | Diseño del sistema Smart Campus (registro de estudiantes y solicitudes), lista enlazada simple de solicitudes (Actividad 3), y pila de historial y cola de atención por prioridad (Actividad 4). |
-| José Fernando Frias Díaz | Desarrollador de estructuras estáticas | Vector de áreas de atención y matriz de carga de solicitudes por área y día, con totales, área y día de mayor carga (Actividad 2). |
-| Gianfranco Arturo Bernal Saravia | Desarrollador de recursividad y ordenamiento | Búsqueda recursiva de estudiantes y ordenamiento recursivo Merge Sort por nombre (Actividad 5). |
+| José Fernando Frias Díaz | Desarrollador de recursividad y ordenamiento | Búsqueda recursiva de estudiantes y ordenamiento recursivo Merge Sort por nombre (Actividad 5). |
 | Alessandro Ismael Gallo Quiroz | Desarrollador de grafos e integración | Grafo de áreas del campus con DFS, BFS y A* para calcular rutas (Actividad 6), integración de los módulos y gestión del repositorio en GitHub (Actividad 8). |
-| Martha Sofia Lozano Paredes | Analista del problema y del árbol de decisión | Planteamiento del problema y modelado inicial (Actividad 1), y árbol de decisión que clasifica cada solicitud por área y prioridad (Actividad 7). |
+| Gianfranco Arturo Bernal Saravia | Desarrollador del árbol de decisión | Árbol de decisión que clasifica cada solicitud por área y prioridad, y su relación con la IA básica (Actividad 7). |
 
 ## Video de la exposición
 🎥 [Ver video en YouTube](PEGAR_LINK_AQUI)
