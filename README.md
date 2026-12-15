@@ -54,8 +54,37 @@ EI_SmartCampus/
 <!-- Responsable: ... -->
 
 ### Actividad 6. Grafos y búsqueda
-**Archivo:** `GrafoCampus.java` ### a. Representación del grafo Las áreas del campus se modelaron como un grafo **no dirigido y ponderado**: los nodos son las 6 áreas del vector `AREAS`, las aristas son los pasillos y el peso es la distancia en metros. Se usa **lista de adyacencia** porque el grafo es disperso (6 nodos, 7 aristas): ocupa O(V + E) frente a O(V²) de una matriz. | Arista | Distancia | |---|---| | Mesa de Partes – Secretaría Académica | 50 m | | Mesa de Partes – Caja | 70 m | | Secretaría Académica – Laboratorio | 40 m | | Caja – Laboratorio | 30 m | | Caja – Bienestar | 60 m | | Laboratorio – Coordinación | 80 m | | Bienestar – Coordinación | 35 m | ### b. Algoritmos aplicados | Algoritmo | Uso en el sistema | Lógica | |---|---|---| | **DFS** (recursivo) | Verificar que todas las áreas estén conectadas. | Avanza en profundidad y retrocede; si visita los 6 nodos, el campus está conectado. | | **BFS** (cola) | Ruta con menos tramos. | Recorre por niveles; la primera vez que llega al destino usa el mínimo de tramos. | | **A\*** | Ruta más corta en metros (se muestra al atender una solicitud). | Expande el nodo con menor `f = g + h`: `g` = metros recorridos, `h` = distancia en línea recta a la meta. | ```java abiertos.add(new double[] {nuevoG + heuristica(a.destino, meta), a.destino}); ``` ### c. Resultado obtenido **Salida en consola (opción 19, destino Coordinación Académica):** **Salida en consola (opción 20):** ```text BFS (menos tramos): Mesa de Partes -> Secretaria Academica -> Laboratorio de Computo -> Coordinacion Academica  [3 tramos, 170 m] A* (menor distancia): Mesa de Partes -> Caja -> Bienestar Estudiantil -> Coordinacion Academica  [3 tramos, 165 m] ``` ```text Recorrido DFS: Mesa de Partes | Secretaria Academica | Laboratorio de Computo | Caja | Bienestar Estudiantil | Coordinacion Academica | Todas las areas estan conectadas? Si ``` **Utilidad:** BFS no considera los metros (170 m). A\* usa la heurística para llegar por la ruta más corta (165 m) explorando menos nodos; por eso el sistema usa A\* para indicar al estudiante cómo llegar al área que atenderá su solicitud. ### Integración del sistema (Actividad 8) Todas las estructuras trabajan sobre los mismos datos: el árbol decide el área,la matriz registra la carga, la lista guarda el registro, la cola ordena la atención, la pila guarda el historial y el grafo calcula la ruta al área. `DatosCampus` y `ArchivoDatos` guardan todo en `smartcampus.dat` para no perder la información al cerrar el programa.
+**Archivo:** `GrafoCampus.java`
 
+### a. Representación del grafo
+
+Las áreas del campus se modelaron como un grafo **no dirigido y ponderado**: los nodos son las 6 áreas del vector `AREAS`, las aristas son los pasillos y el peso es la distancia en metros. Se usa **lista de adyacencia** porque el grafo es disperso (6 nodos, 7 aristas): ocupa O(V + E) frente a O(V²) de una matriz.
+
+| Arista | Distancia |
+|---|---|
+| Mesa de Partes – Secretaría Académica | 50 m |
+| Mesa de Partes – Caja | 70 m |
+| Secretaría Académica – Laboratorio | 40 m |
+| Caja – Laboratorio | 30 m |
+| Caja – Bienestar | 60 m |
+| Laboratorio – Coordinación | 80 m |
+| Bienestar – Coordinación | 35 m |
+
+### b. Algoritmos aplicados
+
+| Algoritmo | Uso en el sistema | Lógica |
+|---|---|---|
+| **DFS** (recursivo) | Verificar que todas las áreas estén conectadas. | Avanza en profundidad y retrocede; si visita los 6 nodos, el campus está conectado. |
+| **BFS** (cola) | Ruta con menos tramos. | Recorre por niveles; la primera vez que llega al destino usa el mínimo de tramos. |
+| **A\*** | Ruta más corta en metros (se muestra al atender una solicitud). | Expande el nodo con menor `f = g + h`: `g` = metros recorridos, `h` = distancia en línea recta a la meta. |
+
+```java
+abiertos.add(new double[] {nuevoG + heuristica(a.destino, meta), a.destino});
+```
+
+### c. Resultado obtenido
+
+**Salida en consola
 ### Actividad 7. Árbol de decisión (IA básica)
 <!-- Responsable: ... -->
 
