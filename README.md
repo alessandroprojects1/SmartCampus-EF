@@ -45,7 +45,8 @@ EI_SmartCampus/
 <!-- Responsable: ... -->
 
 ### Actividad 3. Estructuras lineales dinámicas (lista enlazada)
-<!-- Responsable: ... -->
+<!-- Responsable: Gutierrez Perez Yanhira... -->
+### a. ¿Por qué una lista enlazada simple? La cantidad de solicitudes no se conoce de antemano y cambia todo el tiempo: se registran nuevas y se eliminan las anuladas. La lista enlazada crece y se reduce dinámicamente sin reservar espacio fijo y elimina un nodo solo reajustando enlaces. Se eligió **lista simple** porque el registro solo se recorre hacia adelante; no se necesita retroceder (lista doble) ni volver al inicio de forma cíclica (circular). ```text inicio → [S1 | Ana] → [S2 | Mario] → [S3 | Ana] → null ``` ### b. Operaciones implementadas | Operación | Método | Complejidad | |---|---|---| | Inserción al final | `agregar()` | O(n) | | Recorrido | `mostrar()`, `contar()` | O(n) | | Búsqueda por código | `buscar()` | O(n) | | Eliminación con reajuste de enlaces | `eliminar()` | O(n) | **Eliminación** (reajusta el enlace del nodo anterior): ```java if (actual.getSiguiente().getDato().getCodigo().equalsIgnoreCase(codigo)) { actual.setSiguiente(actual.getSiguiente().getSiguiente()); System.out.println("Solicitud eliminada."); return; } ``` **Salida en consola (opciones 14, 15 y 13, resumida):** ```text Codigo de solicitud: S3 Solicitud encontrada: Codigo: S3 | Estudiante: Ana Lopez | Area: Laboratorio de Computo Codigo de solicitud a eliminar: S1 Solicitud eliminada. Total de solicitudes: 2 ```
 
 ### Actividad 4. Estructuras LIFO y FIFO (pila y cola)
 <!-- Responsable: ... -->
